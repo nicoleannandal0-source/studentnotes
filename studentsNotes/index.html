@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusNotes - Glassmorphic Student Notes Management</title>
+  <meta name="description" content="A sleek, modern dark-mode glassmorphism web app for managing student records and academic notes.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Dynamic Ambient Glowing Orbs Background -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <!-- Main Container -->
+  <div class="app-container">
+
+    <!-- Header Navigation Bar -->
+    <header class="app-header glass-panel">
+      <div class="brand-section">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#cyan-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 17L12 22L22 17" stroke="url(#purple-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="url(#cyan-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="cyan-grad" x1="2" y1="2" x2="22" y2="12" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00f3ff"/>
+                <stop offset="1" stop-color="#0066ff"/>
+              </linearGradient>
+              <linearGradient id="purple-grad" x1="2" y1="12" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#9d4edd"/>
+                <stop offset="1" stop-color="#ff007f"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Nexus<span class="neon-text-cyan">Notes</span></h1>
+          <p class="tagline">Student Management System</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="system-status-pill">
+          <span class="status-dot"></span>
+          <span id="live-time">00:00:00 AM</span>
+        </div>
+        <button id="btn-export-csv" class="btn btn-outline" title="Export to CSV">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export Data
+        </button>
+      </div>
+    </header>
+
+    <!-- Dashboard Statistics Section -->
+    <section class="stats-grid">
+      <div class="stat-card glass-panel">
+        <div class="stat-icon cyan-glow">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00f3ff" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Total Students</span>
+          <h3 class="stat-value" id="stat-total-students">0</h3>
+        </div>
+      </div>
+
+      <div class="stat-card glass-panel">
+        <div class="stat-icon purple-glow">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9d4edd" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Active Courses</span>
+          <h3 class="stat-value" id="stat-total-courses">0</h3>
+        </div>
+      </div>
+
+      <div class="stat-card glass-panel">
+        <div class="stat-icon green-glow">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00ff95" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Notes Logs</span>
+          <h3 class="stat-value" id="stat-total-notes">0</h3>
+        </div>
+      </div>
+
+      <div class="stat-card glass-panel">
+        <div class="stat-icon pink-glow">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff007f" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Last Updated</span>
+          <h3 class="stat-value text-small" id="stat-last-update">Just now</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls & Search Toolbar -->
+    <section class="controls-panel glass-panel">
+      <div class="search-box-wrapper">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="search-input" placeholder="Search by ID, student name, course or note content..." autocomplete="off">
+        <button id="btn-clear-search" class="clear-search-btn hidden" title="Clear search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <span class="search-shortcut-badge">/</span>
+      </div>
+
+      <div class="filter-controls">
+        <div class="select-wrapper">
+          <select id="course-filter">
+            <option value="ALL">All Courses</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Information Technology">Information Technology</option>
+            <option value="Data Science">Data Science</option>
+            <option value="Software Engineering">Software Engineering</option>
+            <option value="Cybersecurity">Cybersecurity</option>
+            <option value="Business Analytics">Business Analytics</option>
+          </select>
+          <svg class="select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+
+        <button id="btn-add-student" class="btn btn-neon-cyan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Student
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Data Table Container -->
+    <main class="table-container glass-panel">
+      <div class="table-responsive">
+        <table id="students-table">
+          <thead>
+            <tr>
+              <th class="th-id">ID</th>
+              <th class="th-name">Student Name</th>
+              <th class="th-course">Course</th>
+              <th class="th-notes">Notes Preview</th>
+              <th class="th-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <!-- Dynamic student rows rendered here -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State View -->
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon-glow">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#00f3ff" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <h3>No Student Notes Found</h3>
+        <p>No records match your search criteria or the database is currently empty.</p>
+        <button id="btn-empty-add" class="btn btn-outline margin-top">
+          + Add First Student Note
+        </button>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>NexusNotes &copy; 2026 • Modern Glassmorphic Dark UI</p>
+    </footer>
+
+  </div>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- Add / Edit Student Modal -->
+  <div id="student-modal" class="modal-backdrop hidden">
+    <div class="modal-card glass-panel-modal">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-badge-icon" id="modal-badge-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00f3ff" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h2 id="modal-title">Add New Student</h2>
+        </div>
+        <button id="modal-close-btn" class="modal-close-btn" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="student-form" class="modal-body">
+        <input type="hidden" id="student-edit-id">
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="student-id-input">Student ID <span class="required">*</span></label>
+            <input type="text" id="student-id-input" placeholder="e.g. STU-8041" required pattern="^[A-Za-z0-9\-]+$">
+            <span class="form-hint">Unique alphanumeric code</span>
+          </div>
+
+          <div class="form-group">
+            <label for="student-name-input">Full Name <span class="required">*</span></label>
+            <input type="text" id="student-name-input" placeholder="e.g. Eleanor Vance" required minlength="2">
+          </div>
+        </div>
+
+        <div class="form-group margin-top">
+          <label for="student-course-input">Course / Department <span class="required">*</span></label>
+          <select id="student-course-input" required>
+            <option value="" disabled selected>Select course...</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Information Technology">Information Technology</option>
+            <option value="Data Science">Data Science</option>
+            <option value="Software Engineering">Software Engineering</option>
+            <option value="Cybersecurity">Cybersecurity</option>
+            <option value="Business Analytics">Business Analytics</option>
+          </select>
+        </div>
+
+        <div class="form-group margin-top">
+          <label for="student-notes-input">Academic Notes / Observations <span class="required">*</span></label>
+          <textarea id="student-notes-input" rows="4" placeholder="Enter academic observations, project notes, or performance remarks..." required></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="modal-cancel-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="modal-submit-btn" class="btn btn-neon-cyan">
+            <span id="submit-btn-text">Save Student Note</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Detailed View Note Modal -->
+  <div id="view-modal" class="modal-backdrop hidden">
+    <div class="modal-card glass-panel-modal modal-wide">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="avatar-badge large" id="view-avatar">EV</div>
+          <div>
+            <h2 id="view-student-name">Student Name</h2>
+            <span class="badge-tag" id="view-student-course">Course</span>
+          </div>
+        </div>
+        <button id="view-close-btn" class="modal-close-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="view-meta-bar">
+          <div class="meta-item">
+            <span class="meta-label">Student ID</span>
+            <span class="meta-value id-code" id="view-student-id">STU-0000</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Date Recorded</span>
+            <span class="meta-value" id="view-student-date">Aug 28, 2026</span>
+          </div>
+        </div>
+
+        <div class="view-notes-content">
+          <h4>Academic Notes & Logs</h4>
+          <div class="notes-paper-glass" id="view-student-notes">
+            <!-- Full notes content -->
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="view-edit-btn" class="btn btn-outline-cyan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Edit Student Note
+        </button>
+        <button id="view-dismiss-btn" class="btn btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Styled Delete Confirmation Modal -->
+  <div id="delete-modal" class="modal-backdrop hidden">
+    <div class="modal-card glass-panel-modal modal-small border-pink">
+      <div class="delete-warning-header">
+        <div class="warning-icon-glow">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff007f" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <h3>Delete Student Record?</h3>
+      </div>
+      
+      <p class="delete-message">
+        Are you sure you want to delete <strong id="delete-student-name" class="neon-text-pink">Student Name</strong> (<span id="delete-student-id">ID</span>)?
+        This action cannot be undone.
+      </p>
+
+      <div class="modal-footer flex-center">
+        <button id="confirm-cancel-btn" class="btn btn-secondary">Cancel</button>
+        <button id="confirm-delete-btn" class="btn btn-neon-pink">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+          Delete Record
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- JavaScript File -->
+  <script src="app.js"></script>
+</body>
+</html>
